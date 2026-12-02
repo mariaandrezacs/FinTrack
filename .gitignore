@@ -65,3 +65,6 @@ build/
 
 # Local tooling (Maven local install)
 tools/
+
+# Application logs
+logs/
