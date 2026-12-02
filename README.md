@@ -7,15 +7,28 @@ O FinTrack permite gerenciar contas financeiras, registrar receitas e despesas, 
 ## Stack
 
 - **Java 21 LTS**
-- **Spring Boot** (Web, Data JPA)
-- **Hibernate**
-- **PostgreSQL**
+- **Spring Boot 3.4.1** (Web, Data JPA, Validation)
+- **Hibernate 6** (via Spring Data JPA)
+- **PostgreSQL 16** (Docker: `postgres:16-alpine`)
 - **Maven**
-- **Flyway** (migrações)
-- **Bean Validation**
-- **JUnit 5 + Mockito** (testes)
+- **Flyway** (migrações, `flyway-core` + `flyway-database-postgresql`)
+- **springdoc-openapi 2.8.6** (Swagger UI)
+- **JUnit 5 + Mockito** (via `spring-boot-starter-test`)
 - **Docker / Docker Compose**
-- **Swagger / OpenAPI**
+
+## Como rodar
+
+```bash
+# 1. Subir o PostgreSQL
+docker compose up -d
+
+# 2. Rodar a aplicação
+./mvnw spring-boot:run
+```
+
+- API: `http://localhost:8080`
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+
 
 ## Arquitetura
 
@@ -59,4 +72,4 @@ Cada domínio segue a separação:
 
 ## Status do projeto
 
-🚧 Em fase de planejamento. A implementação ainda não foi iniciada — consulte `planejamento.md` para o detalhamento completo dos requisitos.
+🚧 Em desenvolvimento. Consulte `planejamento.md` para o detalhamento completo dos requisitos.
