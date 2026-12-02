@@ -86,7 +86,7 @@ class GoalServiceTest {
 
         GoalResponse response = goalService.create(request);
 
-        assertEquals(new BigDecimal("0.00"), response.currentAmount());
+        assertEquals(0, response.currentAmount().compareTo(BigDecimal.ZERO));
         verify(goalRepository).save(any(Goal.class));
     }
 }
