@@ -1,13 +1,13 @@
 # FinTrack
 
-Sistema de gestão financeira pessoal — backend em Java/Spring Boot.
+Sistema de gestão financeira pessoal — backend em Java/Spring Boot com interface web server-side (Thymeleaf) e API REST.
 
 O FinTrack permite gerenciar contas financeiras, registrar receitas e despesas, organizar movimentações por categorias, acompanhar saldos, criar orçamentos mensais, estabelecer metas financeiras e consultar relatórios e indicadores.
 
 ## Stack
 
 - **Java 21 LTS**
-- **Spring Boot 3.4.1** (Web, Data JPA, Validation)
+- **Spring Boot 3.4.1** (Web, Data JPA, Validation, Thymeleaf)
 - **Hibernate 6** (via Spring Data JPA)
 - **PostgreSQL 16** (Docker: `postgres:16-alpine`)
 - **Maven**
@@ -27,8 +27,11 @@ docker compose up -d
 tools/apache-maven-3.9.9/bin/mvn spring-boot:run
 ```
 
-- API: `http://localhost:8080`
+- API REST: `http://localhost:8080`
+- Interface web: `http://localhost:8080` (dashboard, transações, contas, categorias, orçamentos, metas e usuários)
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
+
+> **Autenticação:** ainda não implementada. O sistema usa automaticamente o primeiro usuário cadastrado. Cadastre um usuário em `/users` na primeira execução.
 
 
 ## Arquitetura
@@ -47,8 +50,11 @@ src/main/java/com/fintrack
 ├── category/
 ├── transaction/
 ├── budget/
-└── goal/
+├── goal/
+└── web/                  # PageController — páginas Thymeleaf
 ```
+
+As páginas ficam em `src/main/resources/templates/` e usam um layout compartilhado (`layout.html`) com Bootstrap 5 via CDN.
 
 Cada domínio segue a separação:
 
@@ -74,3 +80,7 @@ Cada domínio segue a separação:
 ## Status do projeto
 
 ✅ MVP implementado: CRUD completo de `User`, `Account`, `Category`, `Transaction`, `Budget` e `Goal`, com atualização automática de saldo, validações de negócio e tratamento padronizado de erros. Testes unitários em `TransactionService` e `GoalService`.
+
+✅ Interface web com Thymeleaf: dashboard com resumo do mês, registro e filtro de transações, gerenciamento de contas, categorias, orçamentos e metas (com contribuições e barra de progresso).
+
+🔜 Próximos passos: autenticação (Spring Security + BCrypt), edição de registros pela interface e relatórios/gráficos.
