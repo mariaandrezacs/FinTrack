@@ -23,7 +23,8 @@ O FinTrack permite gerenciar contas financeiras, registrar receitas e despesas, 
 docker compose up -d
 
 # 2. Rodar a aplicação
-./mvnw spring-boot:run
+# Maven está em tools/apache-maven-3.9.9 (gitignored). Alternativa: instalar Maven no sistema.
+tools/apache-maven-3.9.9/bin/mvn spring-boot:run
 ```
 
 - API: `http://localhost:8080`
@@ -72,4 +73,4 @@ Cada domínio segue a separação:
 
 ## Status do projeto
 
-🚧 Em desenvolvimento. Consulte `planejamento.md` para o detalhamento completo dos requisitos.
+✅ MVP implementado: CRUD completo de `User`, `Account`, `Category`, `Transaction`, `Budget` e `Goal`, com atualização automática de saldo, validações de negócio e tratamento padronizado de erros. Testes unitários em `TransactionService` e `GoalService`.
