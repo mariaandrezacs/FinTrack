@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Metas')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar('goals')}"></nav>
+<div th:replace="~{layout :: alerts}"></div>
+
+<div class="container">
+    <h2 class="mb-4">Metas</h2>
+
+    <div class="row g-3">
+        <div class="col-lg-4">
+            <div class="card p-3">
+                <h5>Nova meta</h5>
+                <form th:action="@{/goals}" method="post">
+                    <div class="mb-2">
+                        <label class="form-label">Nome</label>
+                        <input type="text" name="name" class="form-control" required maxlength="120">
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Valor alvo</label>
+                            <input type="number" name="targetAmount" class="form-control" step="0.01" min="0.01" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Prazo (opcional)</label>
+                            <input type="date" name="deadline" class="form-control">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Criar meta</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="row g-3">
+                <div class="col-md-6" th:each="g : ${goals}">
+                    <div class="card p-3 h-100">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h6 class="mb-1" th:text="${g.name()}"></h6>
+                            <form th:action="@{/goals/{id}/delete(id=${g.id()})}" method="post"
+                                  onsubmit="return confirm('Excluir esta meta?')">
+                                <button class="btn btn-sm btn-outline-danger">&times;</button>
+                            </form>
+                        </div>
+                        <div class="text-muted small mb-2">
+                            <span th:if="${g.deadline() != null}"
+                                  th:text="'Prazo: ' + ${#temporals.format(g.deadline(), 'dd/MM/yyyy')}"></span>
+                            <span th:if="${g.deadline() == null}">Sem prazo definido</span>
+                        </div>
+
+                        <div class="progress mb-2" style="height: 10px;"
+                             th:with="pct=${g.currentAmount().doubleValue() * 100 / g.targetAmount().doubleValue()}">
+                            <div class="progress-bar"
+                                 th:style="'width:' + ${#numbers.formatDecimal(pct, 1, 'POINT', 0, 'COMMA')} + '%'"></div>
+                        </div>
+
+                        <div class="d-flex justify-content-between small mb-3">
+                            <span th:text="${#numbers.formatDecimal(g.currentAmount(), 1, 'POINT', 2, 'COMMA')}"></span>
+                            <span th:text="${#numbers.formatDecimal(g.targetAmount(), 1, 'POINT', 2, 'COMMA')}"></span>
+                        </div>
+
+                        <form th:action="@{/goals/{id}/contribute(id=${g.id()})}" method="post" class="d-flex gap-2">
+                            <input type="number" name="amount" class="form-control form-control-sm"
+                                   step="0.01" min="0.01" placeholder="Valor" required>
+                            <button class="btn btn-sm btn-success text-nowrap">Contribuir</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-12" th:if="${#lists.isEmpty(goals)}">
+                    <div class="card p-4 text-center text-muted">Nenhuma meta cadastrada</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>

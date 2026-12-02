@@ -2,7 +2,7 @@ spring:
   application:
     name: fintrack
   datasource:
-    url: jdbc:postgresql://localhost:5432/fintrack
+    url: jdbc:postgresql://localhost:5434/fintrack
     username: fintrack
     password: fintrack
   jpa:
@@ -14,7 +14,7 @@ spring:
     locations: classpath:db/migration
 
 server:
-  port: 8080
+  port: 8081
 
 springdoc:
   swagger-ui:

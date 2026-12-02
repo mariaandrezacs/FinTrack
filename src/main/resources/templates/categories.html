@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Categorias')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar('categories')}"></nav>
+<div th:replace="~{layout :: alerts}"></div>
+
+<div class="container">
+    <h2 class="mb-4">Categorias</h2>
+
+    <div class="row g-3">
+        <div class="col-lg-4">
+            <div class="card p-3">
+                <h5>Nova categoria</h5>
+                <form th:action="@{/categories}" method="post">
+                    <div class="mb-2">
+                        <label class="form-label">Nome</label>
+                        <input type="text" name="name" class="form-control" required maxlength="120">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tipo</label>
+                        <select name="type" class="form-select" required>
+                            <option th:each="t : ${transactionTypes}" th:value="${t}"
+                                    th:text="${t.name() == 'INCOME'} ? 'Receita' : 'Despesa'"></option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Criar categoria</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Tipo</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="c : ${categories}">
+                            <td th:text="${c.name()}"></td>
+                            <td>
+                                <span class="badge" th:classappend="${c.type().name() == 'INCOME'} ? 'bg-success' : 'bg-danger'"
+                                      th:text="${c.type().name() == 'INCOME'} ? 'Receita' : 'Despesa'"></span>
+                            </td>
+                            <td>
+                                <form th:action="@{/categories/{id}/delete(id=${c.id()})}" method="post"
+                                      onsubmit="return confirm('Excluir esta categoria?')">
+                                    <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(categories)}">
+                            <td colspan="3" class="text-center text-muted">Nenhuma categoria cadastrada</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>

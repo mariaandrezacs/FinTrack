@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Contas')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar('accounts')}"></nav>
+<div th:replace="~{layout :: alerts}"></div>
+
+<div class="container">
+    <h2 class="mb-4">Contas</h2>
+
+    <div class="row g-3">
+        <div class="col-lg-4">
+            <div class="card p-3">
+                <h5>Nova conta</h5>
+                <form th:action="@{/accounts}" method="post">
+                    <div class="mb-2">
+                        <label class="form-label">Nome</label>
+                        <input type="text" name="name" class="form-control" required maxlength="120">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Tipo</label>
+                        <select name="type" class="form-select" required>
+                            <option th:each="t : ${accountTypes}" th:value="${t}" th:text="${t.name()}"></option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Saldo inicial</label>
+                        <input type="number" name="initialBalance" class="form-control" step="0.01" min="0" value="0" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Criar conta</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Tipo</th>
+                            <th class="text-end">Saldo inicial</th>
+                            <th class="text-end">Saldo atual</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="a : ${accounts}">
+                            <td th:text="${a.name()}"></td>
+                            <td th:text="${a.type()}"></td>
+                            <td class="text-end" th:text="${#numbers.formatDecimal(a.initialBalance(), 1, 'POINT', 2, 'COMMA')}"></td>
+                            <td class="text-end fw-bold"
+                                th:classappend="${a.currentBalance() >= 0} ? 'income' : 'expense'"
+                                th:text="${#numbers.formatDecimal(a.currentBalance(), 1, 'POINT', 2, 'COMMA')}"></td>
+                            <td>
+                                <form th:action="@{/accounts/{id}/delete(id=${a.id()})}" method="post"
+                                      onsubmit="return confirm('Excluir esta conta?')">
+                                    <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(accounts)}">
+                            <td colspan="5" class="text-center text-muted">Nenhuma conta cadastrada</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>

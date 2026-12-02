@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar('dashboard')}"></nav>
+<div th:replace="~{layout :: alerts}"></div>
+
+<div class="container">
+    <h2 class="mb-4">Dashboard</h2>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card stat-card p-3">
+                <div class="text-muted">Saldo total</div>
+                <div class="value"
+                     th:classappend="${totalBalance >= 0} ? 'income' : 'expense'"
+                     th:text="${#numbers.formatDecimal(totalBalance, 1, 'POINT', 2, 'COMMA')}"></div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card p-3">
+                <div class="text-muted">Receitas do mês</div>
+                <div class="value income"
+                     th:text="${#numbers.formatDecimal(monthIncome, 1, 'POINT', 2, 'COMMA')}"></div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card p-3">
+                <div class="text-muted">Despesas do mês</div>
+                <div class="value expense"
+                     th:text="${#numbers.formatDecimal(monthExpense, 1, 'POINT', 2, 'COMMA')}"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-3">
+        <h5>Últimas transações</h5>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Descrição</th>
+                    <th>Categoria</th>
+                    <th>Conta</th>
+                    <th>Tipo</th>
+                    <th class="text-end">Valor</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="t : ${transactions}">
+                    <td th:text="${#temporals.format(t.date(), 'dd/MM/yyyy')}"></td>
+                    <td th:text="${t.description()}"></td>
+                    <td th:text="${t.categoryName()}"></td>
+                    <td th:text="${t.accountName()}"></td>
+                    <td>
+                        <span class="badge" th:classappend="${t.type().name() == 'INCOME'} ? 'bg-success' : 'bg-danger'"
+                              th:text="${t.type().name() == 'INCOME'} ? 'Receita' : 'Despesa'"></span>
+                    </td>
+                    <td class="text-end"
+                        th:classappend="${t.type().name() == 'INCOME'} ? 'income' : 'expense'"
+                        th:text="${#numbers.formatDecimal(t.amount(), 1, 'POINT', 2, 'COMMA')}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(transactions)}">
+                    <td colspan="6" class="text-center text-muted">Nenhuma transação encontrada</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <a th:href="@{/transactions}" class="btn btn-outline-primary btn-sm">Ver todas</a>
+    </div>
+</div>
+
+<div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>

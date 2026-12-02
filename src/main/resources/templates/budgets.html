@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Orçamentos')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar('budgets')}"></nav>
+<div th:replace="~{layout :: alerts}"></div>
+
+<div class="container">
+    <h2 class="mb-4">Orçamentos</h2>
+
+    <div class="row g-3">
+        <div class="col-lg-4">
+            <div class="card p-3">
+                <h5>Novo orçamento</h5>
+                <form th:action="@{/budgets}" method="post">
+                    <div class="mb-2">
+                        <label class="form-label">Categoria (despesa)</label>
+                        <select name="categoryId" class="form-select" required>
+                            <option th:each="c : ${expenseCategories}" th:value="${c.id()}" th:text="${c.name()}"></option>
+                        </select>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Limite mensal</label>
+                            <input type="number" name="monthlyLimit" class="form-control" step="0.01" min="0" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Mês de referência</label>
+                            <input type="month" id="monthInput" class="form-control" required>
+                            <input type="hidden" name="referenceMonth" id="referenceMonth">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Criar orçamento</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                        <tr>
+                            <th>Categoria</th>
+                            <th>Mês</th>
+                            <th class="text-end">Limite</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="b : ${budgets}">
+                            <td th:text="${b.categoryName()}"></td>
+                            <td th:text="${#temporals.format(b.referenceMonth(), 'MM/yyyy')}"></td>
+                            <td class="text-end" th:text="${#numbers.formatDecimal(b.monthlyLimit(), 1, 'POINT', 2, 'COMMA')}"></td>
+                            <td>
+                                <form th:action="@{/budgets/{id}/delete(id=${b.id()})}" method="post"
+                                      onsubmit="return confirm('Excluir este orçamento?')">
+                                    <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(budgets)}">
+                            <td colspan="4" class="text-center text-muted">Nenhum orçamento cadastrado</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('monthInput').addEventListener('change', function () {
+        document.getElementById('referenceMonth').value = this.value + '-01';
+    });
+</script>
+<div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>

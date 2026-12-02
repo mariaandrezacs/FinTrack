@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Usuários')}"></head>
+<body>
+<div th:replace="~{layout :: alerts}"></div>
+
+<div class="container">
+    <h2 class="mb-4">Usuários</h2>
+    <p class="text-muted">O FinTrack usa o primeiro usuário cadastrado como usuário atual (sem autenticação nesta versão).</p>
+
+    <div class="row g-3">
+        <div class="col-lg-4">
+            <div class="card p-3">
+                <h5>Novo usuário</h5>
+                <form th:action="@{/users}" method="post">
+                    <div class="mb-2">
+                        <label class="form-label">Nome</label>
+                        <input type="text" name="name" class="form-control" required maxlength="120">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">E-mail</label>
+                        <input type="email" name="email" class="form-control" required maxlength="180">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Senha</label>
+                        <input type="password" name="password" class="form-control" required minlength="6" maxlength="100">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Criar usuário</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Cadastro</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="u : ${users}">
+                            <td th:text="${u.name()}"></td>
+                            <td th:text="${u.email()}"></td>
+                            <td th:text="${#temporals.format(u.createdAt(), 'dd/MM/yyyy')}"></td>
+                            <td>
+                                <form th:action="@{/users/{id}/delete(id=${u.id()})}" method="post"
+                                      onsubmit="return confirm('Excluir este usuário?')">
+                                    <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(users)}">
+                            <td colspan="4" class="text-center text-muted">Nenhum usuário cadastrado</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>
